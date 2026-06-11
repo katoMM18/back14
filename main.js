@@ -2,10 +2,12 @@ const express = require("express");
 const db = require("./config/db");
 const postRouter = require("./posts/post.route");
 const commentRouter = require("./comments/comment.route");
+const authRouter = require("./auth/authRouter");
 
 const app = express();
 
 app.use(express.json());
+app.use("/auth", authRouter);
 app.use("/posts", postRouter);
 app.use("/comments", commentRouter);
 
